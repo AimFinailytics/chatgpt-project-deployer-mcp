@@ -59,6 +59,10 @@ function runNode(args, options = {}) {
   });
 }
 
+async function ensureWorkspaceRoot() {
+  await mkdir(WORKSPACE_ROOT, { recursive: true });
+}
+
 async function writeSiteFiles(projectDir, files) {
   if (!Array.isArray(files) || files.length === 0) throw new Error('files must contain at least index.html');
   if (files.length > MAX_FILES) throw new Error(`Too many files: ${files.length} > ${MAX_FILES}`);
@@ -191,6 +195,7 @@ function makeServer() {
       idempotentHint: false,
     },
   }, async ({ project_slug, expected_title, files }) => {
+    await ensureWorkspaceRoot();
     const { slug, projectDir } = await prepareProjectDir(project_slug, files);
     const deploy = await runNode([DEPLOY_ANYWHERE, projectDir]);
     const combined = `${deploy.stdout}\n${deploy.stderr}`;
@@ -232,6 +237,7 @@ function makeServer() {
       idempotentHint: true,
     },
   }, async () => {
+    await ensureWorkspaceRoot();
     const setup = await runNode([DEPLOY_ANYWHERE, 'setup']);
     const structuredContent = {
       ok: setup.code === 0,
