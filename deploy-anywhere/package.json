@@ -1,0 +1,12 @@
+{
+  "name": "deploy-anywhere",
+  "version": "1.0.0",
+  "description": "Give a project name -> live URLs on Cloudflare Pages + Render. Autonomous token engine + browser fallback.",
+  "type": "module",
+  "bin": { "deploy-anywhere": "deploy.mjs" },
+  "scripts": {
+    "deploy": "node deploy.mjs",
+    "setup": "node deploy.mjs setup"
+  },
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "chatgpt-deployer-mcp",
+  "version": "1.0.0",
+  "description": "MCP connector that deploys ChatGPT-generated static sites through deploy-anywhere.",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs",
+    "tunnel": "node tunnel.mjs",
+    "dev": "node server.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "express": "^5.2.1",
+    "localtunnel": "^2.0.2",
+    "zod": "^4.4.3"
+  }
+}
